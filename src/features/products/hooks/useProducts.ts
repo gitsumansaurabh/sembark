@@ -32,6 +32,7 @@ export function useProducts(filters: ProductFilters): UseProductsReturn {
 
         if (filters.categoryIds.length === 0) {
           results = await getProducts({ limit: 50 });
+          console.log("Fetched all products", results);
         } else if (filters.categoryIds.length === 1) {
           results = await getProducts({
             categoryId: filters.categoryIds[0],

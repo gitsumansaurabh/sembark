@@ -8,7 +8,8 @@ interface CardProps {
 export function Card({ children, className = "" }: CardProps) {
   return (
     <div
-      className={`bg-surface rounded-xl border border-border overflow-hidden shadow-sm ${className}`}
+      className={`bg-surface rounded-2xl border border-border overflow-hidden shadow-sm
+        transition-all duration-300 ease-out ${className}`}
     >
       {children}
     </div>
@@ -24,12 +25,12 @@ interface CardImageProps {
 export function CardImage({ src, alt, className = "" }: CardImageProps) {
   return (
     <div
-      className={`aspect-square overflow-hidden bg-surface-alt ${className}`}
+      className={`aspect-square overflow-hidden bg-gradient-to-br from-surface-alt to-surface ${className}`}
     >
       <img
         src={src}
         alt={alt}
-        className="h-full w-full object-contain p-4 transition-transform duration-300 hover:scale-105"
+        className="h-full w-full object-contain p-6 transition-transform duration-500 ease-out group-hover:scale-110"
         loading="lazy"
         onError={(e) => {
           (e.target as HTMLImageElement).src =

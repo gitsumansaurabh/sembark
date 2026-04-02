@@ -10,13 +10,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-white hover:bg-primary-hover focus-visible:ring-primary",
+    "bg-primary text-white hover:bg-primary-hover shadow-sm hover:shadow-md focus-visible:ring-primary",
   secondary:
-    "bg-white text-text border border-border hover:bg-surface-alt focus-visible:ring-primary",
+    "bg-white text-text border border-border hover:bg-surface-alt hover:border-primary/30 focus-visible:ring-primary",
   ghost:
-    "bg-transparent text-text-muted hover:bg-surface-alt focus-visible:ring-primary",
+    "bg-transparent text-text-muted hover:bg-surface-alt hover:text-text focus-visible:ring-primary",
   danger:
-    "bg-danger text-white hover:bg-danger-hover focus-visible:ring-danger",
+    "bg-danger text-white hover:bg-danger-hover shadow-sm focus-visible:ring-danger",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -35,7 +35,8 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`inline-flex items-center justify-center rounded-lg font-medium transition-colors
+      className={`inline-flex items-center justify-center rounded-lg font-medium
+        transition-all duration-200 ease-out active:scale-[0.97]
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
         disabled:opacity-50 disabled:pointer-events-none cursor-pointer
         ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
